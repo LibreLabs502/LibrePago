@@ -8,6 +8,13 @@
       "when": 1797171982989,
       "tag": "0000_safe_hercules",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797173065960,
+      "tag": "0001_giant_hannibal_king",
+      "breakpoints": true
     }
   ]
 }
