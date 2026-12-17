@@ -17,5 +17,13 @@ export const entregas_webhook = pgTable("entregas_webhook", {
 
     intentos: integer("intentos").notNull(),
 
-    codigo_respuesta: integer("co")
+    codigoRespuesta: integer("codigo_respuesta").notNull(),
+
+    proximoIntentoEn: timestamp("proximo_intento_en", { withTimezone: true }).defaultNow().notNull(),
+
+    entregadoEn: timestamp("entregado_en", { withTimezone: true }).defaultNow().notNull(),
+
+    ultimoError: timestamp("ultimo_error", { withTimezone: true }).defaultNow(),
+
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull()
 })
