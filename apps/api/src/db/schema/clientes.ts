@@ -8,9 +8,9 @@ import {
 import { productos } from "./producto.js";
 
 export const cliente = pgTable("cliente", {
-    id: uuid("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
 
-    producto_id: uuid("producto").notNull().references(() => productos.id),
+    producto_id: uuid("producto_id").notNull().references(() => productos.id),
 
     identificador_externo: varchar("identificador_externo").notNull(),
 

@@ -8,7 +8,7 @@ import { cliente } from "./clientes.js";
 import { planes } from "./planes.js";
 
 export const suscripciones =  pgTable("suscripciones", {
-    id: uuid("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
 
     clienteId: uuid("cliente_id").notNull().references(() => cliente.id),
 
@@ -20,9 +20,13 @@ export const suscripciones =  pgTable("suscripciones", {
 
     periodoInicio: timestamp("periodo_inicio", { withTimezone: true }).defaultNow().notNull(),
 
-    pruebaFinalizaEn: timestamp("prueba_finaliza_en", { withTimezone: true }).defaultNow().notNull(),
+    pruebaFinalizaEn: timestamp("prueba_finaliza_en", { withTimezone: true }),
 
-    graciaFinalizaEn: timestamp("gracia_finaliza_en", { withTimezone: true }).defaultNow().notNull(),
+    graciaFinalizaEn: timestamp("gracia_finaliza_en", { withTimezone: true }),
 
-    canceladaEn: timestamp("cancelada_en", { withTimezone: true }).defaultNow().notNull(),
+    canceladaEn: timestamp("cancelada_en", { withTimezone: true }),
+
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 })

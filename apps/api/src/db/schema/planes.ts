@@ -9,13 +9,13 @@ import { pgTable,
 import { productos } from "./producto.js";
 
 export const planes = pgTable("planes", {
-    id: uuid("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
 
     producto_id: uuid("producto_id").notNull().references(() => productos.id ),
 
     nombre: varchar("nombre", { length: 255 }).notNull(),
 
-    slug: varchar("slug").notNull(),
+    slug: varchar("slug").notNull().unique(),
 
     descripcion: text("description"),
 

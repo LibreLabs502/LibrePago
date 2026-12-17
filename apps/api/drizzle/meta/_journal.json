@@ -29,6 +29,34 @@
       "when": 1797466798760,
       "tag": "0003_clean_masque",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797468423950,
+      "tag": "0004_jittery_susan_delgado",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797468495525,
+      "tag": "0005_perpetual_lethal_legion",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797468569629,
+      "tag": "0006_vengeful_skreet",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797472220049,
+      "tag": "0007_unusual_marvex",
+      "breakpoints": true
     }
   ]
 }
