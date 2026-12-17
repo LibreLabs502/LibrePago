@@ -11,7 +11,7 @@ import { users } from "./user.js";
 
 
 export const pagos = pgTable("pagos", {
-    id: uuid("id").defaultRandom().notNull(),
+    id: uuid("id").defaultRandom().primaryKey(),
 
     suscripcionId: uuid("suscripcion_id").notNull().references(() => suscripciones.id),
 
@@ -25,13 +25,13 @@ export const pagos = pgTable("pagos", {
 
     estado: varchar("estado", { length: 30 }).notNull(),
 
-    revisadoPor: uuid("revisado_por").notNull().references(() => users.id),
+    revisadoPor: uuid("revisado_por").references(() => users.id),
 
-    revisadoEn: timestamp("revisado_en", { withTimezone: true }).defaultNow().notNull(),
+    revisadoEn: timestamp("revisado_en", { withTimezone: true }),
 
-    motivoRechazo: text("motivo_rechazo").notNull(),
+    motivoRechazo: text("motivo_rechazo"),
 
-    createdAt: timestamp("created_at").defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull()
 })

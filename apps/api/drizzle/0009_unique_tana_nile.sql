@@ -1,0 +1,1 @@
+ALTER TABLE "planes" RENAME COLUMN "description" TO "descripcion";

@@ -17,7 +17,7 @@ export const planes = pgTable("planes", {
 
     slug: varchar("slug").notNull().unique(),
 
-    descripcion: text("description"),
+    descripcion: text("descripcion"),
 
     precio: integer("precio").notNull(),
 

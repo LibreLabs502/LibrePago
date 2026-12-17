@@ -57,6 +57,20 @@
       "when": 1797472220049,
       "tag": "0007_unusual_marvex",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797476936577,
+      "tag": "0008_square_kang",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797476955371,
+      "tag": "0009_unique_tana_nile",
+      "breakpoints": true
     }
   ]
 }

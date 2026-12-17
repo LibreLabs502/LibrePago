@@ -8,7 +8,7 @@ import {
 import { productos } from "./producto.js";
 
 export const eventos_webhook = pgTable("eventos_webhook", {
-    id: uuid("id").defaultRandom().notNull(),
+    id: uuid("id").defaultRandom().primaryKey(),
 
     productoId: uuid("producto_id").notNull().references(() => productos.id),
 
@@ -16,5 +16,5 @@ export const eventos_webhook = pgTable("eventos_webhook", {
 
     contenido: jsonb("contenido").notNull(),
 
-    createdAt: timestamp("created_at").defaultNow().notNull()
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull()
 })
