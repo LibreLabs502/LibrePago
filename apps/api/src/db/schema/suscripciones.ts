@@ -21,4 +21,8 @@ export const suscripciones =  pgTable("suscripciones", {
     periodoInicio: timestamp("periodo_inicio", { withTimezone: true }).defaultNow().notNull(),
 
     pruebaFinalizaEn: timestamp("prueba_finaliza_en", { withTimezone: true }).defaultNow().notNull(),
+
+    graciaFinalizaEn: timestamp("gracia_finaliza_en", { withTimezone: true }).defaultNow().notNull(),
+
+    canceladaEn: timestamp("cancelada_en", { withTimezone: true }).defaultNow().notNull(),
 })
