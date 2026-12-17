@@ -15,6 +15,20 @@
       "when": 1797173065960,
       "tag": "0001_giant_hannibal_king",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797392930007,
+      "tag": "0002_steady_shen",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797466798760,
+      "tag": "0003_clean_masque",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import {
     varchar,
     timestamp
 } from "drizzle-orm/pg-core";
+
 import { productos } from "./producto.js";
 
 export const cliente = pgTable("cliente", {
