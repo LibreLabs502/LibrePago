@@ -11,6 +11,7 @@ if (!connectionString) {
 
 export const pool = new Pool({
     connectionString,
+    max: 10
 });
 
 export const db = drizzle(pool);
