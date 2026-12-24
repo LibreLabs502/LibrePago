@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils.text import slugify
 
-class Productos(models.Model):
+class Producto(models.Model):
     nombre = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
     activo = models.BooleanField(default=True)
