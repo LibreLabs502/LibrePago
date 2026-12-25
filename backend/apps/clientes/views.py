@@ -8,4 +8,4 @@ class ClienteViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Cliente.objects.all()
+        return Cliente.objects.select_related("producto").all()
