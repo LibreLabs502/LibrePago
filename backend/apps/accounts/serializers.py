@@ -10,7 +10,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "email", "password", "confirm_password", "first_name", "last_name"]
+        fields = ["id", "username", "full_name","email", "password", "confirm_password",]
         read_only_fields = ["id", "created_at", "updated_at"]
 
     def validate(self, attrs):
