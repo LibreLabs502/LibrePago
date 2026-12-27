@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'apps.productos',
     'apps.clientes',
     'apps.planes',
+    'apps.suscripciones',
     'rest_framework'
 ]
 
