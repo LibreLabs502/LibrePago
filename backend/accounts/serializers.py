@@ -13,6 +13,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             "id",
             "username",
             "full_name",
+            "email",
             "password",
             "confirm_password",
         )
