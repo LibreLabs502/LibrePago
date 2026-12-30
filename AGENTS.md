@@ -492,24 +492,210 @@ No asumir que una solicitud es confiable solamente porque proviene de LibreDrop 
 
 # 12. Pruebas y calidad
 
-Cada implementación debe incluir pruebas proporcionales al comportamiento modificado.
+**Cada implementación debe incluir las pruebas correspondientes al comportamiento que introduce o modifica.**
 
-Priorizar:
+Las pruebas no son una tarea opcional ni deben dejarse para el final del proyecto.
 
-- Pruebas de modelos.
-- Pruebas de validaciones.
-- Pruebas de permisos.
-- Pruebas de endpoints.
-- Pruebas de reglas de negocio.
-- Pruebas de comunicación entre sistemas cuando corresponda.
+El agente debe identificar qué partes del sistema pueden verse afectadas por cada cambio y probarlas de manera proporcional.
 
-Antes de modificar pruebas existentes, revisar su propósito.
+LibrePago utilizará principalmente cuatro categorías de pruebas:
 
-No eliminar pruebas para conseguir que una implementación pase.
+## 12.1. Pruebas de modelos (`test_models.py`)
+
+Comprueban el comportamiento de los modelos de Django y la integridad de los datos.
+
+Deben cubrir, cuando corresponda:
+
+- Creación y almacenamiento de registros.
+- Valores predeterminados.
+- Campos obligatorios y restricciones.
+- Relaciones entre modelos.
+- Comportamientos definidos en métodos de los modelos.
+- Reglas de negocio que correspondan directamente al modelo.
+
+Ejemplos:
+
+- Verificar que un pago se cree con su estado inicial esperado.
+- Verificar que una suscripción conserve correctamente sus fechas.
+- Comprobar que las relaciones entre un producto, un pago y una suscripción funcionen.
+- Comprobar los comportamientos implementados para los campos y métodos de los modelos.
+
+**Objetivo:** comprobar que los datos y el comportamiento de los modelos funcionan correctamente.
+
+## 12.2. Pruebas de serializers (`test_serializers.py`)
+
+Comprueban la validación, transformación y representación de los datos mediante Django REST Framework.
+
+Deben cubrir, cuando corresponda:
+
+- Datos válidos.
+- Datos incompletos.
+- Tipos de datos incorrectos.
+- Campos obligatorios.
+- Validaciones personalizadas.
+- Campos de solo lectura.
+- Campos que no deben poder modificarse desde una petición.
+- Relaciones y referencias a otros modelos.
+- Estructura de los datos serializados.
+
+Ejemplos:
+
+- Rechazar una solicitud de pago sin identificador de usuario externo.
+- Validar que el producto relacionado exista.
+- Comprobar que los meses solicitados cumplan las validaciones definidas.
+- Verificar que un cliente no pueda modificar el estado de un pago mediante datos enviados al serializer.
+- Comprobar que los datos de salida tengan la estructura esperada.
+
+**Objetivo:** comprobar que la API acepta, valida y representa correctamente los datos.
+
+## 12.3. Pruebas de vistas (`test_views.py`)
+
+Comprueban el comportamiento de los endpoints de la API ante diferentes peticiones HTTP.
+
+Deben cubrir, cuando corresponda:
+
+- Métodos HTTP permitidos.
+- Códigos de respuesta.
+- Autenticación.
+- Permisos.
+- Acceso autorizado y no autorizado.
+- Datos válidos e inválidos.
+- Creación, consulta, actualización y eliminación cuando estén permitidas.
+- Comportamientos de los endpoints.
+- Respuestas y errores esperados.
+
+Ejemplos:
+
+- Un administrador autenticado puede consultar los pagos.
+- Un usuario no autenticado recibe una respuesta `401` cuando el endpoint requiere autenticación.
+- Una petición con datos inválidos recibe una respuesta `400` cuando corresponde.
+- Un pago se registra correctamente mediante su endpoint.
+- Un usuario sin permisos no puede aprobar pagos.
+- Un cliente no puede modificar directamente una suscripción.
+
+**Objetivo:** comprobar que los endpoints responden correctamente y respetan las reglas de autenticación y autorización.
+
+## 12.4. Pruebas de integración (`test_integration.py`)
+
+Comprueban la interacción entre varias partes del sistema cuando una funcionalidad involucra más de una aplicación o componente.
+
+Deben utilizarse cuando exista un flujo que necesite verificar el comportamiento conjunto de varias partes.
+
+Ejemplo de un flujo de LibrePago:
+
+1. Recibir una solicitud de pago.
+2. Almacenar el pago como pendiente.
+3. Aprobarlo mediante una operación administrativa.
+4. Crear o actualizar la suscripción correspondiente.
+5. Intentar comunicar la información actualizada al producto.
+6. Comprobar que los datos de LibrePago se conservan si la comunicación falla.
+
+Las pruebas de integración deben verificar los resultados reales del flujo, no solamente que cada función se ejecute sin errores.
+
+**Objetivo:** comprobar que los distintos componentes funcionan correctamente en conjunto.
+
+## 12.5. Organización de las pruebas
+
+La organización preferida es mantener las pruebas dentro de cada aplicación.
+
+Cuando una aplicación tenga suficientes pruebas para justificar una carpeta específica, utilizar una estructura como:
+
+```text
+backend/
+├── accounts/
+│   └── tests/
+│       ├── __init__.py
+│       ├── test_models.py
+│       ├── test_serializers.py
+│       └── test_views.py
+│
+├── productos/
+│   └── tests/
+│       ├── __init__.py
+│       ├── test_models.py
+│       ├── test_serializers.py
+│       └── test_views.py
+│
+├── pagos/
+│   └── tests/
+│       ├── __init__.py
+│       ├── test_models.py
+│       ├── test_serializers.py
+│       └── test_views.py
+│
+└── suscripciones/
+    └── tests/
+        ├── __init__.py
+        ├── test_models.py
+        ├── test_serializers.py
+        └── test_views.py
+```
+
+Las pruebas de integración que abarquen varias aplicaciones pueden organizarse en una ubicación común, por ejemplo:
+
+```text
+backend/
+└── tests/
+    ├── __init__.py
+    └── test_integration.py
+```
+
+Esta organización es una referencia, no una obligación de crear todos los archivos inmediatamente.
+
+Si una aplicación todavía no necesita una categoría de pruebas, no crear archivos vacíos únicamente para completar la estructura.
+
+Antes de reorganizar pruebas existentes, revisar cómo están configuradas y detectar posibles incompatibilidades con el descubrimiento automático de Django.
+
+No reorganizar archivos de pruebas sin una razón concreta.
+
+## 12.6. Reglas para implementar pruebas
+
+- Cada funcionalidad nueva debe incluir las pruebas que correspondan.
+- Cada modificación debe incluir pruebas para el comportamiento afectado.
+- No escribir pruebas únicamente para aumentar el número de tests.
+- No probar detalles internos innecesarios cuando se puede comprobar el comportamiento observable.
+- No duplicar pruebas que ya cubren el mismo comportamiento.
+- Utilizar nombres descriptivos para los casos de prueba.
+- Mantener las pruebas independientes entre sí.
+- Preparar los datos necesarios dentro de cada prueba o mediante herramientas compartidas justificadas.
+- No depender de datos existentes en la base de datos local.
+- No utilizar credenciales reales ni servicios externos reales durante las pruebas.
+- Simular las comunicaciones externas cuando corresponda.
+- No desactivar autenticación, permisos o validaciones para facilitar una prueba.
+- No modificar pruebas existentes para ocultar errores de implementación.
+- No eliminar pruebas para conseguir que una implementación pase.
+
+## 12.7. Pruebas y reglas de negocio
+
+Las reglas de negocio deben tener pruebas que demuestren que se cumplen.
+
+Algunos ejemplos importantes para LibrePago:
+
+- Los meses solicitados por el cliente no equivalen a los meses aprobados.
+- Un cliente no puede aprobar su propio pago.
+- La creación de una suscripción calcula las fechas según las reglas establecidas.
+- La edición de una suscripción no recalcula automáticamente sus fechas.
+- Una falla de comunicación con un producto no debe eliminar ni revertir la información guardada en LibrePago.
+
+Estos ejemplos indican comportamientos que deben probarse cuando se implementen. No autorizan a implementar funcionalidades que todavía no han sido solicitadas.
+
+## 12.8. Ejecución y reporte
+
+Antes de finalizar una tarea, el agente debe:
+
+1. Identificar las pruebas correspondientes a los cambios realizados.
+2. Ejecutar las pruebas relevantes.
+3. Revisar los resultados.
+4. Ejecutar pruebas adicionales si el cambio puede afectar otros componentes.
+5. Informar claramente qué pruebas pasaron y cuáles fallaron.
+
+No afirmar que todas las pruebas pasan si solamente se ejecutó una parte de ellas.
 
 No afirmar que una funcionalidad está probada si no se ejecutaron las pruebas correspondientes.
 
 Si una prueba falla por un problema ajeno a la tarea, comunicarlo claramente.
+
+Si no fue posible ejecutar las pruebas, explicar por qué y dejarlo indicado como pendiente.
 
 # 13. Estilo de código
 
