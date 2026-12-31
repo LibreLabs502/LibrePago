@@ -1,3 +1,3 @@
 from django.contrib import admin
 
-# Register your models here.
+# Los productos se administran desde la API del frontend de LibrePago.
