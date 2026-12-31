@@ -14,7 +14,10 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
+from config.cloudinary import configure_cloudinary
+
 load_dotenv()
+configure_cloudinary()
 
 def env_bool(name, default=False):
     value = os.getenv(name)
@@ -157,4 +160,12 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+# Cloudinary
+CLOUDINARY_COMPROBANTE_TRANSFORMATION = {
+    "width": 1600,
+    "crop": "limit",
+    "quality": "auto",
+    "fetch_format": "auto",
 }

@@ -4,3 +4,5 @@ LibrePago es una herramienta de código abierto desarrollada por LibreLabs para 
 ## Documentación
 
 - [Módulo `accounts`](docs/accounts.md)
+- [Módulo `productos`](docs/productos.md)
+- [Cloudinary](docs/cloudinary.md)
